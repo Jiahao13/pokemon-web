@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { loadCustomManifest, preloadCustom } from '../art/custom';
+import { applyCustomTiles, loadCustomManifest, preloadCustom } from '../art/custom';
 import { generateSprites } from '../art/sprites';
 import { generateTiles } from '../art/tiles';
 import { SaveStore } from '../core/save';
@@ -20,7 +20,9 @@ export class BootScene extends Phaser.Scene {
       .setOrigin(0.5);
     try {
       const dex = await loadPokedex();
-      await preloadCustom(this, await loadCustomManifest());
+      const custom = await loadCustomManifest();
+      await preloadCustom(this, custom);
+      applyCustomTiles(this, custom);
       const store = new SaveStore(window.localStorage);
       const save = store.load();
       if (!save) {

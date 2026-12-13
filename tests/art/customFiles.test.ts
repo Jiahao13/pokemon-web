@@ -32,3 +32,16 @@ describe('planImport', () => {
     expect(plan).toEqual([{ from: '7.png', to: '7.png' }]);
   });
 });
+
+import { parseTileFiles } from '../../src/art/customFiles';
+
+describe('parseTileFiles', () => {
+  test('keeps_known_tile_names_with_any_image_extension', () => {
+    expect(parseTileFiles(['grass0.png', 'roof-red.PNG', 'tree.webp'])).toEqual({
+      grass0: 'grass0.png', 'roof-red': 'roof-red.PNG', tree: 'tree.webp',
+    });
+  });
+  test('ignores_unknown_names_and_other_files', () => {
+    expect(parseTileFiles(['lava.png', 'tree.txt', '.gitkeep'])).toEqual({});
+  });
+});

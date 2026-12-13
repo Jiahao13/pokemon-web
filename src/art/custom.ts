@@ -22,12 +22,29 @@ export function preloadCustom(scene: Phaser.Scene, manifest: CustomManifest): Pr
     ...Object.entries(manifest.front).map(([id, f]): [string, string] => [customKey(Number(id), false), f]),
     ...Object.entries(manifest.back).map(([id, f]): [string, string] => [customKey(Number(id), true), f]),
   ];
+  for (const [name, file] of Object.entries(manifest.tiles ?? {})) files.push([`ctile-${name}`, `tiles/${file}`]);
   if (files.length === 0) return Promise.resolve();
   return new Promise((resolve) => {
-    for (const [key, file] of files) scene.load.image(key, `${base()}/pokemon/${file}`);
+    for (const [key, file] of files) {
+      scene.load.image(key, file.startsWith('tiles/') ? `${base()}/${file}` : `${base()}/pokemon/${file}`);
+    }
     scene.load.once('complete', () => resolve());
     scene.load.start();
   });
+}
+
+/** Remplace les tuiles générées par les images du joueur, ramenées à 16x16. À appeler après generateTiles. */
+export function applyCustomTiles(scene: Phaser.Scene, manifest: CustomManifest): void {
+  for (const name of Object.keys(manifest.tiles ?? {})) {
+    const src = scene.textures.get(`ctile-${name}`).getSourceImage() as CanvasImageSource;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 16;
+    const ctx = canvas.getContext('2d')!;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(src, 0, 0, 16, 16);
+    scene.textures.remove(name);
+    scene.textures.addCanvas(name, canvas);
+  }
 }
 
 /** Ajuste une image à la hauteur voulue en gardant ses proportions. */

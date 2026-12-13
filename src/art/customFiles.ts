@@ -1,6 +1,8 @@
 export interface CustomManifest {
   front: Record<number, string>;
   back: Record<number, string>;
+  /** Tuiles du décor remplacées (nom de la tuile -> fichier). */
+  tiles?: Record<string, string>;
 }
 
 /**
@@ -36,4 +38,21 @@ export function planImport(frontNames: string[], backNames: string[]): { from: s
     ...frontNames.filter(inRange).sort(byId).map((n) => ({ from: n, to: n })),
     ...backNames.filter(inRange).sort(byId).map((n) => ({ from: `back/${n}`, to: n.replace(/(\.\w+)$/, '-back$1') })),
   ];
+}
+
+/** Noms des tuiles du décor que le joueur peut remplacer par ses propres images (16x16). */
+export const TILE_NAMES = [
+  'grass0', 'grass1', 'grass2', 'grass3', 'tall', 'path', 'tree', 'rock', 'water',
+  'cave', 'cavewall', 'cavepatch', 'floor', 'pillar', 'mat', 'door', 'heal', 'shop',
+  'wall', 'wall-win', 'roof-red', 'roof-pink', 'roof-blue', 'roof-green',
+];
+
+/** `tree.png` -> remplace la tuile « tree ». Les noms inconnus sont ignorés. */
+export function parseTileFiles(names: string[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const name of names) {
+    const m = /^([a-z0-9-]+)\.(png|gif|webp|jpe?g)$/i.exec(name);
+    if (m && TILE_NAMES.includes(m[1])) out[m[1]] = name;
+  }
+  return out;
 }
