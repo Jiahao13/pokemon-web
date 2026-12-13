@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { fitHeight } from '../art/custom';
 import { ensureCreature, TYPE_COLORS } from '../art/sprites';
 import { HpBar, battleBackground, label, panel } from '../art/ui';
 import { Battle, type BattleEvent } from '../core/battle';
@@ -68,8 +69,8 @@ export class BattleScene extends Phaser.Scene {
     this.children.removeAll(true);
     battleBackground(this);
 
-    const foeImg = this.add.image(244, 62, ensureCreature(this, this.foe.species, false)).setScale(1.05);
-    const mineImg = this.add.image(78, 118, ensureCreature(this, this.mine.species, true)).setScale(1.4);
+    const foeImg = fitHeight(this.add.image(244, 62, ensureCreature(this, this.foe.species, false)), 67);
+    const mineImg = fitHeight(this.add.image(78, 118, ensureCreature(this, this.mine.species, true)), 90);
     this.tweens.add({ targets: [foeImg, mineImg], y: '-=2', duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     this.infoPanel(8, 10, this.foe, false);
