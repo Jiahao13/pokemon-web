@@ -1,0 +1,28 @@
+import type { SaveData } from './save';
+import type { Mon } from './types';
+
+const heal = (m: Mon): Mon => ({
+  ...m,
+  hp: m.maxHp,
+  status: null,
+  moves: m.moves.map((s) => ({ move: s.move, pp: s.move.pp })),
+});
+
+export function applyWhiteout(save: SaveData): SaveData {
+  return { ...save, party: save.party.map(heal), position: { ...save.lastHeal } };
+}
+
+export function addCaught(save: SaveData, mon: Mon): SaveData {
+  return save.party.length < 6
+    ? { ...save, party: [...save.party, mon] }
+    : { ...save, box: [...save.box, mon] };
+}
+
+import type { Move, Species } from './types';
+
+/** Les 4 dernières capacités apprises au niveau donné ou avant. */
+export function movesAtLevel(species: Species, level: number, moves: Map<number, Move>): Move[] {
+  const known = species.learnset.filter((l) => l.level <= level && moves.has(l.moveId));
+  const unique = [...new Map(known.map((l) => [l.moveId, moves.get(l.moveId)!])).values()];
+  return unique.slice(-4);
+}
