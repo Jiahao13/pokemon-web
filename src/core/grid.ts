@@ -1,6 +1,11 @@
 export type Dir = 'up' | 'down' | 'left' | 'right';
 export interface Pos { x: number; y: number }
-export interface Warp { x: number; y: number; toMap: string; toX: number; toY: number }
+export interface Warp {
+  x: number; y: number; toMap: string; toX: number; toY: number;
+  /** Drapeau exigé pour passer (ex. un badge). */
+  requires?: string;
+  blockedMessage?: string;
+}
 
 export interface GameMap {
   id: string;

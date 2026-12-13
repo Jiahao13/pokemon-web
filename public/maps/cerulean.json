@@ -1,0 +1,71 @@
+{
+"id": "cerulean",
+"rows": [
+"################",
+"#..............#",
+"#.###......###.#",
+"#.#H#......#.#.#",
+"#..............#",
+"#..............#",
+"...............#",
+"...............#",
+"#.ggg..........#",
+"#.ggg....gggg..#",
+"#.ggg....gggg..#",
+"#........gggg..#",
+"#..............#",
+"################"
+],
+"warps": [
+{
+"x": 0,
+"y": 6,
+"toMap": "route4",
+"toX": 14,
+"toY": 3
+},
+{
+"x": 0,
+"y": 7,
+"toMap": "route4",
+"toX": 14,
+"toY": 4
+},
+{
+"x": 12,
+"y": 3,
+"toMap": "cerulean-gym",
+"toX": 4,
+"toY": 10
+}
+],
+"encounters": {
+"rate": 0.15,
+"entries": [
+{
+"speciesId": 43,
+"minLevel": 10,
+"maxLevel": 14,
+"weight": 2
+},
+{
+"speciesId": 69,
+"minLevel": 10,
+"maxLevel": 14,
+"weight": 2
+},
+{
+"speciesId": 52,
+"minLevel": 10,
+"maxLevel": 14,
+"weight": 2
+},
+{
+"speciesId": 63,
+"minLevel": 10,
+"maxLevel": 13,
+"weight": 1
+}
+]
+}
+}

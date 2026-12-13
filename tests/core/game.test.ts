@@ -55,3 +55,14 @@ describe('flags and center', () => {
     expect(out.lastHeal).toEqual({ mapId: 'viridian', x: 4, y: 4 });
   });
 });
+
+import { warpAllowed } from '../../src/core/game';
+
+describe('gated warps', () => {
+  const open = { x: 0, y: 0, toMap: 'a', toX: 0, toY: 0 };
+  const gated = { ...open, requires: 'badge:boulder' };
+  test('warp_without_requirement_is_allowed', () => expect(warpAllowed(base(), open)).toBe(true));
+  test('gated_warp_blocked_without_flag', () => expect(warpAllowed(base(), gated)).toBe(false));
+  test('gated_warp_allowed_with_flag', () =>
+    expect(warpAllowed(setFlag(base(), 'badge:boulder'), gated)).toBe(true));
+});

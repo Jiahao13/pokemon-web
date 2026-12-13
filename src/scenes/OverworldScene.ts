@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { createMon } from '../core/stats';
-import { hasFlag, healAtCenter, movesAtLevel } from '../core/game';
+import { hasFlag, healAtCenter, movesAtLevel, warpAllowed } from '../core/game';
 import { findWarp, trainerSees, tryMove, type Dir } from '../core/grid';
 import { rollEncounter } from '../core/encounters';
 import { STATE_KEY, loadMap, type GameState, type TrainerDef } from './state';
@@ -96,6 +96,11 @@ export class OverworldScene extends Phaser.Scene {
     const { map, encounters, trainers } = this.here;
     const next = tryMove(map, s.position, dir, trainers);
     if (next.x === s.position.x && next.y === s.position.y) return;
+    const gate = findWarp(map, next);
+    if (gate && !warpAllowed(s, gate)) {
+      this.say(gate.blockedMessage ?? 'Le passage est bloqué.');
+      return;
+    }
     s.position = { ...s.position, ...next };
     this.player.setPosition(next.x * TILE + 2, next.y * TILE + 2);
     this.state.store.save(s);
