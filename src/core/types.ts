@@ -8,3 +8,31 @@ export const ALL_TYPES: PokemonType[] = [
   'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
   'rock', 'ghost', 'dragon', 'dark', 'steel',
 ];
+
+export interface Stats {
+  hp: number;
+  atk: number;
+  def: number;
+  spa: number;
+  spd: number;
+  spe: number;
+}
+
+export interface Move {
+  id: number;
+  name: string;
+  type: PokemonType;
+  category: 'physical' | 'special' | 'status';
+  power: number | null;
+  accuracy: number | null;
+  pp: number;
+}
+
+export interface Species {
+  id: number;
+  name: string;
+  types: PokemonType[];
+  baseStats: Stats;
+  captureRate: number;
+  learnset: { level: number; moveId: number }[];
+}
