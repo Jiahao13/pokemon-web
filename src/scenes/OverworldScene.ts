@@ -75,7 +75,13 @@ export class OverworldScene extends Phaser.Scene {
       .rectangle(p.x * TILE + 2, p.y * TILE + 2, TILE - 4, TILE - 4, 0xd03030)
       .setOrigin(0)
       .setDepth(5);
-    this.cameras.main.setBounds(0, 0, map.width * TILE, map.height * TILE);
+    // Une carte plus petite que l'écran (320x240) est centrée ; une grande suit le joueur.
+    const mapW = map.width * TILE;
+    const mapH = map.height * TILE;
+    this.cameras.main.setBounds(
+      Math.min(0, (mapW - 320) / 2), Math.min(0, (mapH - 240) / 2),
+      Math.max(mapW, 320), Math.max(mapH, 240),
+    );
     this.cameras.main.startFollow(this.player, true);
   }
 
