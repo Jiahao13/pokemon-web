@@ -13,6 +13,7 @@ export function buildTileGrid(map: GameMap): string[][] {
     Array.from({ length: map.width }, (_, x) => {
       const c = row[x];
       if (c === 'H') return 'heal';
+      if (c === 'S') return 'shop';
       if (isWarp(x, y)) {
         if (map.theme === 'indoor') return 'mat';
         if (at(x, y - 1) === 'B') return 'door';
@@ -33,9 +34,9 @@ export function buildTileGrid(map: GameMap): string[][] {
   );
 }
 
-type Role = 'red' | 'pink' | 'blue';
+type Role = 'red' | 'pink' | 'blue' | 'green';
 
-/** Toit rose si le bâtiment touche un Centre Pokémon, bleu s'il a une porte, rouge sinon. */
+/** Toit rose (Centre Pokémon), vert (boutique), bleu (porte vers une arène), rouge sinon. */
 function buildingRoles(
   map: GameMap,
   at: (x: number, y: number) => string,
@@ -62,7 +63,9 @@ function buildingRoles(
       }
       const near = (pred: (x: number, y: number) => boolean) =>
         cells.some(([cx, cy]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => pred(cx + dx, cy + dy)));
-      const role: Role = near((px, py) => at(px, py) === 'H') ? 'pink' : near(isWarp) ? 'blue' : 'red';
+      const role: Role = near((px, py) => at(px, py) === 'H') ? 'pink'
+        : near((px, py) => at(px, py) === 'S') ? 'green'
+        : near(isWarp) ? 'blue' : 'red';
       for (const [cx, cy] of cells) roles.set(`${cx},${cy}`, role);
     }
   }

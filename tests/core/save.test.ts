@@ -7,6 +7,8 @@ const sample = (): SaveData => ({
   party: [makeMon()],
   box: [],
   flags: ['badge:boulder'],
+  money: 1500,
+  bag: { potion: 3 },
   position: { mapId: 'test', x: 3, y: 4 },
   lastHeal: { mapId: 'test', x: 1, y: 1 },
 });
@@ -33,4 +35,11 @@ describe('save', () => {
 test('old_save_without_flags_gets_empty_flags', () => {
   const { flags: _f, ...old } = sample();
   expect(deserialize(JSON.stringify(old))?.flags).toEqual([]);
+});
+
+test('old_save_without_money_or_bag_gets_defaults', () => {
+  const { money: _m, bag: _b, ...old } = sample();
+  const loaded = deserialize(JSON.stringify(old));
+  expect(loaded?.money).toBe(1000);
+  expect(loaded?.bag).toEqual({ potion: 2, pokeball: 5 });
 });

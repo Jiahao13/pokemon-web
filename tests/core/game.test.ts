@@ -6,6 +6,8 @@ import { makeMon } from '../helpers';
 const base = (party = [makeMon()]): SaveData => ({
   version: 1, party, box: [],
   flags: [],
+  money: 1000,
+  bag: {},
   position: { mapId: 'route', x: 9, y: 9 },
   lastHeal: { mapId: 'town', x: 2, y: 2 },
 });
@@ -65,4 +67,10 @@ describe('gated warps', () => {
   test('gated_warp_blocked_without_flag', () => expect(warpAllowed(base(), gated)).toBe(false));
   test('gated_warp_allowed_with_flag', () =>
     expect(warpAllowed(setFlag(base(), 'badge:boulder'), gated)).toBe(true));
+});
+
+describe('whiteout money', () => {
+  test('whiteout_halves_money', () => {
+    expect(applyWhiteout({ ...base(), money: 1001 }).money).toBe(500);
+  });
 });

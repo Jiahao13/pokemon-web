@@ -43,3 +43,11 @@ describe('buildTileGrid', () => {
     expect(g[0]).toEqual(['pillar', 'floor']);
   });
 });
+
+describe('shop building', () => {
+  test('S_tile_is_a_counter_and_its_building_has_a_green_roof', () => {
+    const g = buildTileGrid(parseMap({ id: 'a', theme: 'town', rows: ['BBB', 'BSB', '...'] }));
+    expect(g[1][1]).toBe('shop');
+    expect(g[0][1]).toBe('roof-green');
+  });
+});

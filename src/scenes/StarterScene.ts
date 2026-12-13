@@ -46,7 +46,7 @@ export class StarterScene extends Phaser.Scene {
     const species = this.dex.species.get(id)!;
     const starter = createMon(species, 5, movesAtLevel(species, 5, this.dex.moves));
     const save = {
-      version: 1 as const, party: [starter], box: [], flags: [],
+      version: 1 as const, party: [starter], box: [], flags: [], money: 3000, bag: { potion: 3, pokeball: 5 },
       position: { ...START }, lastHeal: { ...START },
     };
     this.store.save(save);
