@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Dir } from '../core/grid';
 import type { PokemonType, Species } from '../core/types';
+import { customKey } from './custom';
 import { disc, makeTexture, outline, px, rect, shade, type Ctx } from './draw';
 
 export interface CharStyle {
@@ -91,6 +92,9 @@ export function creatureKey(species: Species, back: boolean): string {
 }
 
 export function ensureCreature(scene: Phaser.Scene, species: Species, back: boolean): string {
+  // Image personnelle déposée par le joueur : elle prend la place de la créature générée.
+  const own = [customKey(species.id, back), customKey(species.id, false)].find((k) => scene.textures.exists(k));
+  if (own) return own;
   const key = creatureKey(species, back);
   makeTexture(scene, key, 64, 64, (c) => {
     const base = TYPE_COLORS[species.types[0]];

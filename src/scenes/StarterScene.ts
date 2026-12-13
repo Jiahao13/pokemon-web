@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { fitHeight } from '../art/custom';
 import { ensureCreature, TYPE_COLORS } from '../art/sprites';
 import { battleBackground, label, panel } from '../art/ui';
 import { movesAtLevel } from '../core/game';
@@ -31,7 +32,7 @@ export class StarterScene extends Phaser.Scene {
       const species = this.dex.species.get(id)!;
       const x = 62 + i * 98;
       panel(this, x - 42, 60, 84, 100);
-      this.add.image(x, 94, ensureCreature(this, species, false)).setScale(1);
+      fitHeight(this.add.image(x, 94, ensureCreature(this, species, false)), 64);
       label(this, x - 36, 136, `${i + 1}. ${species.name}`, { size: 8, bold: true, width: 72 });
       const color = Phaser.Display.Color.HexStringToColor(TYPE_COLORS[species.types[0]]).color;
       this.add.rectangle(x - 36, 150, 72, 4, color).setOrigin(0);

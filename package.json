@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "tsx scripts/scan-custom.ts && vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "data": "tsx scripts/build-data.ts"
+    "data": "tsx scripts/build-data.ts",
+    "custom": "tsx scripts/scan-custom.ts"
   },
   "dependencies": {
     "phaser": "^4.3.0"
