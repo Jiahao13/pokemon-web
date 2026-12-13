@@ -1,11 +1,7 @@
 import Phaser from 'phaser';
-import { createMon } from '../core/stats';
-import { movesAtLevel } from '../core/game';
-import { SaveStore, type SaveData } from '../core/save';
+import { SaveStore } from '../core/save';
 import { loadPokedex } from '../data/pokedex';
-import { STATE_KEY, loadMap, type GameState } from './state';
-
-const START = { mapId: 'town', x: 3, y: 5 };
+import { START, STATE_KEY, loadMap, type GameState } from './state';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -19,18 +15,21 @@ export class BootScene extends Phaser.Scene {
     try {
       const dex = await loadPokedex();
       const store = new SaveStore(window.localStorage);
-      let save = store.load();
+      const save = store.load();
       if (!save) {
-        const pikachu = dex.species.get(25)!;
-        const starter = createMon(pikachu, 5, movesAtLevel(pikachu, 5, dex.moves));
-        save = {
-          version: 1, party: [starter], box: [],
-          position: { ...START }, lastHeal: { ...START },
-        } satisfies SaveData;
-        store.save(save);
+        this.scene.start('starter', { dex, store });
+        return;
       }
       const state: GameState = { dex, save, store, maps: new Map() };
-      await loadMap(state, save.position.mapId);
+      try {
+        await loadMap(state, save.position.mapId);
+      } catch {
+        // Carte inconnue (ancienne sauvegarde) : retour au départ, l'équipe est conservée.
+        save.position = { ...START };
+        save.lastHeal = { ...START };
+        store.save(save);
+        await loadMap(state, START.mapId);
+      }
       this.registry.set(STATE_KEY, state);
       this.scene.start('overworld');
     } catch (e) {

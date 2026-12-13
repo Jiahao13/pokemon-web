@@ -6,6 +6,7 @@ const sample = (): SaveData => ({
   version: 1,
   party: [makeMon()],
   box: [],
+  flags: ['badge:boulder'],
   position: { mapId: 'test', x: 3, y: 4 },
   lastHeal: { mapId: 'test', x: 1, y: 1 },
 });
@@ -27,4 +28,9 @@ describe('save', () => {
     store.save(sample());
     expect(store.load()).toEqual(sample());
   });
+});
+
+test('old_save_without_flags_gets_empty_flags', () => {
+  const { flags: _f, ...old } = sample();
+  expect(deserialize(JSON.stringify(old))?.flags).toEqual([]);
 });

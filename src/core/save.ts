@@ -10,6 +10,7 @@ export interface SaveData {
   version: 1;
   party: Mon[];
   box: Mon[];
+  flags: string[];
   position: Location;
   lastHeal: Location;
 }
@@ -30,6 +31,8 @@ export function deserialize(raw: string | null): SaveData | null {
     if (!d || d.version !== 1) return null;
     if (!Array.isArray(d.party) || !Array.isArray(d.box)) return null;
     if (!isLocation(d.position) || !isLocation(d.lastHeal)) return null;
+    if (!Array.isArray(d.flags)) d.flags = [];
+    if (!Array.isArray(d.flags)) d.flags = [];
     return d as SaveData;
   } catch {
     return null;
