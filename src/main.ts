@@ -10,6 +10,7 @@ new Phaser.Game({
   height: 240,
   pixelArt: true,
   backgroundColor: '#1b1b1b',
+  parent: 'game',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   scene: [BootScene, StarterScene, OverworldScene, BattleScene],
 });
