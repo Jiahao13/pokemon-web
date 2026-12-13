@@ -15,6 +15,7 @@ export class OverworldScene extends Phaser.Scene {
   private layer!: Phaser.GameObjects.Container;
   private lastStep = 0;
   private busy = false;
+  private queued: Dir | null = null;
 
   constructor() {
     super('overworld');
@@ -23,6 +24,12 @@ export class OverworldScene extends Phaser.Scene {
   create(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.cursors = this.input.keyboard!.createCursorKeys();
+    const kb = this.input.keyboard!;
+    kb.on('keydown-LEFT', () => (this.queued = 'left'));
+    kb.on('keydown-RIGHT', () => (this.queued = 'right'));
+    kb.on('keydown-UP', () => (this.queued = 'up'));
+    kb.on('keydown-DOWN', () => (this.queued = 'down'));
+    this.queued = null;
     this.busy = false;
     this.drawMap();
     this.add
@@ -62,7 +69,8 @@ export class OverworldScene extends Phaser.Scene {
     const dir: Dir | null = this.cursors.left.isDown ? 'left'
       : this.cursors.right.isDown ? 'right'
       : this.cursors.up.isDown ? 'up'
-      : this.cursors.down.isDown ? 'down' : null;
+      : this.cursors.down.isDown ? 'down' : this.queued;
+    this.queued = null;
     if (!dir) return;
     this.lastStep = time;
     void this.step(dir);
@@ -75,6 +83,7 @@ export class OverworldScene extends Phaser.Scene {
     if (next.x === s.position.x && next.y === s.position.y) return;
     s.position = { ...s.position, ...next };
     this.player.setPosition(next.x * TILE + 2, next.y * TILE + 2);
+    this.state.store.save(s);
 
     const warp = findWarp(map, next);
     if (warp) {
