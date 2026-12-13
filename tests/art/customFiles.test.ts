@@ -15,3 +15,20 @@ describe('parseCustomFiles', () => {
     expect(m).toEqual({ front: {}, back: {} });
   });
 });
+
+import { planImport } from '../../src/art/customFiles';
+
+describe('planImport', () => {
+  test('maps_front_and_back_names_to_custom_names', () => {
+    const plan = planImport(['25.png', '1.png'], ['25.png']);
+    expect(plan).toEqual([
+      { from: '1.png', to: '1.png' },
+      { from: '25.png', to: '25.png' },
+      { from: 'back/25.png', to: '25-back.png' },
+    ]);
+  });
+  test('skips_forms_out_of_range_and_other_files', () => {
+    const plan = planImport(['10001.png', '494.png', '201-a.png', '0.png', 'x.txt', '7.png'], ['10001.png', 'shiny.png']);
+    expect(plan).toEqual([{ from: '7.png', to: '7.png' }]);
+  });
+});
