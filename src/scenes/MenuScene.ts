@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { fitHeight } from '../art/custom';
 import { ensureCreature } from '../art/sprites';
 import { HpBar, label, panel } from '../art/ui';
+import { STATUS_LABEL } from '../core/status';
 import { bagCount, healMon, ITEMS, removeItem, swapParty, type ItemId } from '../core/items';
 import { STATE_KEY, type GameState } from './state';
 
@@ -156,7 +157,7 @@ export class MenuScene extends Phaser.Scene {
         if (this.swapFrom === i) this.add.rectangle(11, y + 3, 298, 23, 0xffe9a8).setOrigin(0);
         fitHeight(this.add.image(30, y + 14, ensureCreature(this, m.species, false)), 22);
         label(this, 48, y + 4, `${m.species.name}`, { size: 9, bold: true });
-        label(this, 48, y + 16, `Niv.${m.level}`, { size: 7, bold: true });
+        label(this, 48, y + 16, `Niv.${m.level}${m.status ? ' · ' + STATUS_LABEL[m.status] : ''}`, { size: 7, bold: true });
         new HpBar(this, 130, y + 11, 110, m.hp / m.maxHp);
         label(this, 250, y + 8, `${m.hp}/${m.maxHp}`, { size: 8, bold: true });
       });
