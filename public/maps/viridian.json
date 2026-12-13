@@ -1,34 +1,79 @@
 {
-  "id": "viridian",
-  "rows": [
-    "#######..#######",
-    "#..............#",
-    "#.###..........#",
-    "#.#H#.....###..#",
-    "#.........#.#..#",
-    "#.........###..#",
-    "#..............#",
-    "#....gggg......#",
-    "#....gggg......#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#######..#######"
-  ],
-  "warps": [
-    { "x": 7, "y": 0, "toMap": "route2", "toX": 3, "toY": 16 },
-    { "x": 8, "y": 0, "toMap": "route2", "toX": 4, "toY": 16 },
-    { "x": 7, "y": 13, "toMap": "route1", "toX": 3, "toY": 1 },
-    { "x": 8, "y": 13, "toMap": "route1", "toX": 4, "toY": 1 }
-  ],
-  "encounters": {
-    "rate": 0.15,
-    "entries": [
-      { "speciesId": 10, "minLevel": 3, "maxLevel": 5, "weight": 2 },
-      { "speciesId": 13, "minLevel": 3, "maxLevel": 5, "weight": 2 },
-      { "speciesId": 16, "minLevel": 3, "maxLevel": 5, "weight": 2 },
-      { "speciesId": 19, "minLevel": 3, "maxLevel": 5, "weight": 2 }
-    ]
+ "id": "viridian",
+ "theme": "town",
+ "rows": [
+  "#######..#######",
+  "#..............#",
+  "#.BBB..........#",
+  "#.BHB.....BBB..#",
+  "#.........BBB..#",
+  "#.........BBB..#",
+  "#..............#",
+  "#....gggg......#",
+  "#....gggg......#",
+  "#..............#",
+  "#..............#",
+  "#..............#",
+  "#..............#",
+  "#######..#######"
+ ],
+ "warps": [
+  {
+   "x": 7,
+   "y": 0,
+   "toMap": "route2",
+   "toX": 3,
+   "toY": 16
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "toMap": "route2",
+   "toX": 4,
+   "toY": 16
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "toMap": "route1",
+   "toX": 3,
+   "toY": 1
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "toMap": "route1",
+   "toX": 4,
+   "toY": 1
   }
+ ],
+ "encounters": {
+  "rate": 0.15,
+  "entries": [
+   {
+    "speciesId": 10,
+    "minLevel": 3,
+    "maxLevel": 5,
+    "weight": 2
+   },
+   {
+    "speciesId": 13,
+    "minLevel": 3,
+    "maxLevel": 5,
+    "weight": 2
+   },
+   {
+    "speciesId": 16,
+    "minLevel": 3,
+    "maxLevel": 5,
+    "weight": 2
+   },
+   {
+    "speciesId": 19,
+    "minLevel": 3,
+    "maxLevel": 5,
+    "weight": 2
+   }
+  ]
+ }
 }

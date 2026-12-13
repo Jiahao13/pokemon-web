@@ -38,3 +38,13 @@ describe('trainers and blocking', () => {
   });
   test('trainer_does_not_see_sideways', () => expect(trainerSees(map, t, { x: 0, y: 2 })).toBe(false));
 });
+
+describe('terrain characters', () => {
+  const m = parseMap({ id: 't', rows: ['.BRW#'] });
+  test.each([[1, 'building'], [2, 'rock'], [3, 'water'], [4, 'tree']])('char_%i_%s_is_solid', (x) =>
+    expect(m.solid[0][x]).toBe(true));
+  test('floor_is_walkable', () => expect(m.solid[0][0]).toBe(false));
+  test('theme_defaults_to_route', () => expect(m.theme).toBe('route'));
+  test('theme_is_read_from_json', () => expect(parseMap({ id: 't', rows: ['.'], theme: 'cave' }).theme).toBe('cave'));
+  test('rows_are_kept_for_rendering', () => expect(m.rows).toEqual(['.BRW#']));
+});

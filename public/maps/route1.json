@@ -1,34 +1,69 @@
 {
-  "id": "route1",
-  "rows": [
-    "###..###",
-    "#......#",
-    "#.gggg.#",
-    "#.gggg.#",
-    "#......#",
-    "#.##...#",
-    "#......#",
-    "#...gg.#",
-    "#...gg.#",
-    "#......#",
-    "#.gg...#",
-    "#.gg...#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "###..###"
-  ],
-  "warps": [
-    { "x": 3, "y": 0, "toMap": "viridian", "toX": 7, "toY": 12 },
-    { "x": 4, "y": 0, "toMap": "viridian", "toX": 8, "toY": 12 },
-    { "x": 3, "y": 15, "toMap": "pallet", "toX": 6, "toY": 1 },
-    { "x": 4, "y": 15, "toMap": "pallet", "toX": 7, "toY": 1 }
-  ],
-  "encounters": {
-    "rate": 0.2,
-    "entries": [
-      { "speciesId": 16, "minLevel": 2, "maxLevel": 4, "weight": 3 },
-      { "speciesId": 19, "minLevel": 2, "maxLevel": 4, "weight": 3 }
-    ]
+ "id": "route1",
+ "theme": "route",
+ "rows": [
+  "###..###",
+  "#......#",
+  "#.gggg.#",
+  "#.gggg.#",
+  "#......#",
+  "#.RR...#",
+  "#......#",
+  "#...gg.#",
+  "#...gg.#",
+  "#......#",
+  "#.gg...#",
+  "#.gg...#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "###..###"
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 0,
+   "toMap": "viridian",
+   "toX": 7,
+   "toY": 12
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "toMap": "viridian",
+   "toX": 8,
+   "toY": 12
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "toMap": "pallet",
+   "toX": 6,
+   "toY": 1
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "toMap": "pallet",
+   "toX": 7,
+   "toY": 1
   }
+ ],
+ "encounters": {
+  "rate": 0.2,
+  "entries": [
+   {
+    "speciesId": 16,
+    "minLevel": 2,
+    "maxLevel": 4,
+    "weight": 3
+   },
+   {
+    "speciesId": 19,
+    "minLevel": 2,
+    "maxLevel": 4,
+    "weight": 3
+   }
+  ]
+ }
 }

@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { ensureCreature, TYPE_COLORS } from '../art/sprites';
+import { battleBackground, label, panel } from '../art/ui';
 import { movesAtLevel } from '../core/game';
 import type { SaveStore } from '../core/save';
 import { createMon } from '../core/stats';
@@ -22,13 +24,21 @@ export class StarterScene extends Phaser.Scene {
   }
 
   create(): void {
-    const names = STARTERS.map((id, i) => `${i + 1}. ${this.dex.species.get(id)!.name}`);
-    this.add
-      .text(160, 120, `Choisis ton Pokémon de départ\n\n${names.join('\n')}`, {
-        fontSize: '12px', color: '#ffffff', align: 'center',
-      })
-      .setOrigin(0.5);
-    STARTERS.forEach((id, i) => this.input.keyboard!.once(`keydown-${KEY_NAMES[i]}`, () => void this.pick(id)));
+    battleBackground(this);
+    panel(this, 40, 8, 240, 24);
+    label(this, 160 - 70, 14, 'Choisis ton Pokémon de départ', { size: 9, bold: true });
+    STARTERS.forEach((id, i) => {
+      const species = this.dex.species.get(id)!;
+      const x = 62 + i * 98;
+      panel(this, x - 42, 60, 84, 100);
+      this.add.image(x, 94, ensureCreature(this, species, false)).setScale(1);
+      label(this, x - 36, 136, `${i + 1}. ${species.name}`, { size: 8, bold: true, width: 72 });
+      const color = Phaser.Display.Color.HexStringToColor(TYPE_COLORS[species.types[0]]).color;
+      this.add.rectangle(x - 36, 150, 72, 4, color).setOrigin(0);
+      this.input.keyboard!.once(`keydown-${KEY_NAMES[i]}`, () => void this.pick(id));
+    });
+    panel(this, 60, 190, 200, 24);
+    label(this, 160 - 56, 196, 'Appuie sur 1, 2 ou 3', { size: 9, bold: true });
   }
 
   private async pick(id: number): Promise<void> {

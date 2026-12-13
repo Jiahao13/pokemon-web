@@ -7,8 +7,13 @@ export interface Warp {
   blockedMessage?: string;
 }
 
+export type Theme = 'town' | 'route' | 'cave' | 'indoor';
+
 export interface GameMap {
   id: string;
+  theme: Theme;
+  /** Plan en caractères, conservé pour le rendu. */
+  rows: string[];
   width: number;
   height: number;
   solid: boolean[][];
@@ -17,15 +22,20 @@ export interface GameMap {
   warps: Warp[];
 }
 
-/** rows : '.' sol libre, '#' obstacle, 'g' hautes herbes, 'H' Centre Pokémon (soin). */
-export function parseMap(json: { id: string; rows: string[]; warps?: Warp[] }): GameMap {
+/**
+ * rows : '.' sol, '#' arbre/mur, 'B' bâtiment, 'R' rocher, 'W' eau (tous solides),
+ * 'g' hautes herbes, 'H' Centre Pokémon (soin).
+ */
+export function parseMap(json: { id: string; rows: string[]; warps?: Warp[]; theme?: Theme }): GameMap {
   const height = json.rows.length;
   const width = Math.max(...json.rows.map((r) => r.length));
   const cell = (pred: (c: string) => boolean) =>
     json.rows.map((r) => Array.from({ length: width }, (_, x) => pred(r[x] ?? '#')));
   return {
     id: json.id, width, height,
-    solid: cell((c) => c === '#'),
+    theme: json.theme ?? 'route',
+    rows: json.rows.map((r) => r.padEnd(width, '#')),
+    solid: cell((c) => '#BRW'.includes(c)),
     grass: cell((c) => c === 'g'),
     heal: cell((c) => c === 'H'),
     warps: json.warps ?? [],

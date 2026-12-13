@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { generateSprites } from '../art/sprites';
+import { generateTiles } from '../art/tiles';
 import { SaveStore } from '../core/save';
 import { loadPokedex } from '../data/pokedex';
 import { START, STATE_KEY, loadMap, type GameState } from './state';
@@ -9,8 +11,11 @@ export class BootScene extends Phaser.Scene {
   }
 
   async create(): Promise<void> {
+    generateTiles(this);
+    generateSprites(this);
+    this.cameras.main.setBackgroundColor('#34364c');
     const label = this.add
-      .text(160, 120, 'Chargement…', { fontSize: '16px', color: '#ffffff' })
+      .text(160, 120, 'Chargement…', { fontFamily: 'Trebuchet MS, Verdana, sans-serif', fontSize: '16px', color: '#ffffff' })
       .setOrigin(0.5);
     try {
       const dex = await loadPokedex();
