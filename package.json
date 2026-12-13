@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "data": "tsx scripts/build-data.ts",
-    "custom": "tsx scripts/scan-custom.ts"
+    "custom": "tsx scripts/scan-custom.ts",
+    "import": "tsx scripts/import-custom.ts"
   },
   "dependencies": {
     "phaser": "^4.3.0"
