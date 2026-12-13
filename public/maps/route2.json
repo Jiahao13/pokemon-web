@@ -1,44 +1,103 @@
 {
-  "id": "route2",
-  "rows": [
-    "###..###",
-    "#......#",
-    "#.gggg.#",
-    "#.gggg.#",
-    "#......#",
-    "#.#....#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "#.gg...#",
-    "#.gg...#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "#......#",
-    "###..###"
-  ],
-  "warps": [
-    { "x": 3, "y": 0, "toMap": "pewter", "toX": 7, "toY": 12 },
-    { "x": 4, "y": 0, "toMap": "pewter", "toX": 8, "toY": 12 },
-    { "x": 3, "y": 17, "toMap": "viridian", "toX": 7, "toY": 1 },
-    { "x": 4, "y": 17, "toMap": "viridian", "toX": 8, "toY": 1 }
-  ],
-  "trainers": [
-    {
-      "id": "route2-bug1", "name": "Collectionneur", "x": 5, "y": 12, "facing": "left", "sight": 4,
-      "team": [{ "speciesId": 10, "level": 6 }, { "speciesId": 13, "level": 6 }]
-    }
-  ],
-  "encounters": {
-    "rate": 0.2,
-    "entries": [
-      { "speciesId": 10, "minLevel": 3, "maxLevel": 6, "weight": 2 },
-      { "speciesId": 13, "minLevel": 3, "maxLevel": 6, "weight": 2 },
-      { "speciesId": 16, "minLevel": 3, "maxLevel": 6, "weight": 2 },
-      { "speciesId": 19, "minLevel": 3, "maxLevel": 6, "weight": 2 }
-    ]
+ "id": "route2",
+ "theme": "route",
+ "rows": [
+  "###..###",
+  "#......#",
+  "#.gggg.#",
+  "#.gggg.#",
+  "#......#",
+  "#.R....#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "#.gg...#",
+  "#.gg...#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "#......#",
+  "###..###"
+ ],
+ "warps": [
+  {
+   "x": 3,
+   "y": 0,
+   "toMap": "pewter",
+   "toX": 7,
+   "toY": 12
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "toMap": "pewter",
+   "toX": 8,
+   "toY": 12
+  },
+  {
+   "x": 3,
+   "y": 17,
+   "toMap": "viridian",
+   "toX": 7,
+   "toY": 1
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "toMap": "viridian",
+   "toX": 8,
+   "toY": 1
   }
+ ],
+ "trainers": [
+  {
+   "id": "route2-bug1",
+   "name": "Collectionneur",
+   "x": 5,
+   "y": 12,
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    {
+     "speciesId": 10,
+     "level": 6
+    },
+    {
+     "speciesId": 13,
+     "level": 6
+    }
+   ]
+  }
+ ],
+ "encounters": {
+  "rate": 0.2,
+  "entries": [
+   {
+    "speciesId": 10,
+    "minLevel": 3,
+    "maxLevel": 6,
+    "weight": 2
+   },
+   {
+    "speciesId": 13,
+    "minLevel": 3,
+    "maxLevel": 6,
+    "weight": 2
+   },
+   {
+    "speciesId": 16,
+    "minLevel": 3,
+    "maxLevel": 6,
+    "weight": 2
+   },
+   {
+    "speciesId": 19,
+    "minLevel": 3,
+    "maxLevel": 6,
+    "weight": 2
+   }
+  ]
+ }
 }

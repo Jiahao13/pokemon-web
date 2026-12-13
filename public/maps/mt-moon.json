@@ -1,116 +1,117 @@
 {
-"id": "mt-moon",
-"rows": [
-"######################",
-"#...........ggggggg..#",
-"#.......#...ggggggg..#",
-"#....##.#...ggggggg..#",
-"#....#.........##....#",
-"#....................#",
-"......................",
-"......................",
-"#..gggggg............#",
-"#..gggggg.##.........#",
-"#..gggggg..#.........#",
-"#..gggggg.....###....#",
-"#....................#",
-"######################"
-],
-"warps": [
-{
-"x": 0,
-"y": 6,
-"toMap": "route3",
-"toX": 18,
-"toY": 3
-},
-{
-"x": 0,
-"y": 7,
-"toMap": "route3",
-"toX": 18,
-"toY": 4
-},
-{
-"x": 21,
-"y": 6,
-"toMap": "route4",
-"toX": 1,
-"toY": 3
-},
-{
-"x": 21,
-"y": 7,
-"toMap": "route4",
-"toX": 1,
-"toY": 4
-}
-],
-"trainers": [
-{
-"id": "moon-hiker",
-"name": "Spéléologue",
-"x": 10,
-"y": 6,
-"facing": "left",
-"sight": 4,
-"team": [
-{
-"speciesId": 74,
-"level": 10
-},
-{
-"speciesId": 41,
-"level": 9
-}
-]
-},
-{
-"id": "moon-camper",
-"name": "Randonneur",
-"x": 16,
-"y": 7,
-"facing": "left",
-"sight": 5,
-"team": [
-{
-"speciesId": 74,
-"level": 11
-},
-{
-"speciesId": 46,
-"level": 10
-}
-]
-}
-],
-"encounters": {
-"rate": 0.2,
-"entries": [
-{
-"speciesId": 41,
-"minLevel": 7,
-"maxLevel": 11,
-"weight": 4
-},
-{
-"speciesId": 74,
-"minLevel": 7,
-"maxLevel": 11,
-"weight": 3
-},
-{
-"speciesId": 46,
-"minLevel": 8,
-"maxLevel": 11,
-"weight": 2
-},
-{
-"speciesId": 35,
-"minLevel": 8,
-"maxLevel": 10,
-"weight": 1
-}
-]
-}
+ "id": "mt-moon",
+ "theme": "cave",
+ "rows": [
+  "######################",
+  "#...........ggggggg..#",
+  "#.......#...ggggggg..#",
+  "#....##.#...ggggggg..#",
+  "#....#.........##....#",
+  "#....................#",
+  "......................",
+  "......................",
+  "#..gggggg............#",
+  "#..gggggg.##.........#",
+  "#..gggggg..#.........#",
+  "#..gggggg.....###....#",
+  "#....................#",
+  "######################"
+ ],
+ "warps": [
+  {
+   "x": 0,
+   "y": 6,
+   "toMap": "route3",
+   "toX": 18,
+   "toY": 3
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "toMap": "route3",
+   "toX": 18,
+   "toY": 4
+  },
+  {
+   "x": 21,
+   "y": 6,
+   "toMap": "route4",
+   "toX": 1,
+   "toY": 3
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "toMap": "route4",
+   "toX": 1,
+   "toY": 4
+  }
+ ],
+ "trainers": [
+  {
+   "id": "moon-hiker",
+   "name": "Spéléologue",
+   "x": 10,
+   "y": 6,
+   "facing": "left",
+   "sight": 4,
+   "team": [
+    {
+     "speciesId": 74,
+     "level": 10
+    },
+    {
+     "speciesId": 41,
+     "level": 9
+    }
+   ]
+  },
+  {
+   "id": "moon-camper",
+   "name": "Randonneur",
+   "x": 16,
+   "y": 7,
+   "facing": "left",
+   "sight": 5,
+   "team": [
+    {
+     "speciesId": 74,
+     "level": 11
+    },
+    {
+     "speciesId": 46,
+     "level": 10
+    }
+   ]
+  }
+ ],
+ "encounters": {
+  "rate": 0.2,
+  "entries": [
+   {
+    "speciesId": 41,
+    "minLevel": 7,
+    "maxLevel": 11,
+    "weight": 4
+   },
+   {
+    "speciesId": 74,
+    "minLevel": 7,
+    "maxLevel": 11,
+    "weight": 3
+   },
+   {
+    "speciesId": 46,
+    "minLevel": 8,
+    "maxLevel": 11,
+    "weight": 2
+   },
+   {
+    "speciesId": 35,
+    "minLevel": 8,
+    "maxLevel": 10,
+    "weight": 1
+   }
+  ]
+ }
 }

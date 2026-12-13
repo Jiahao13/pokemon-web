@@ -1,22 +1,35 @@
 import Phaser from 'phaser';
+import { buildTileGrid } from '../art/tilemap';
+import { TILE } from '../art/tiles';
+import { charKey, styleFor } from '../art/sprites';
+import { label, panel } from '../art/ui';
 import { createMon } from '../core/stats';
 import { hasFlag, healAtCenter, movesAtLevel, warpAllowed } from '../core/game';
 import { findWarp, trainerSees, tryMove, type Dir } from '../core/grid';
 import { rollEncounter } from '../core/encounters';
 import { STATE_KEY, loadMap, type GameState, type TrainerDef } from './state';
 
-const TILE = 16;
-const STEP_MS = 140;
+const STEP_MS = 150;
+
+const PLACE_NAMES: Record<string, string> = {
+  pallet: 'Bourg Palette', route1: 'Route 1', viridian: 'Jadielle', route2: 'Route 2',
+  pewter: 'Argenta', 'pewter-gym': "Arène d'Argenta", route3: 'Route 3', 'mt-moon': 'Mont Sélénite',
+  route4: 'Route 4', cerulean: 'Azuria', 'cerulean-gym': "Arène d'Azuria",
+};
 
 export class OverworldScene extends Phaser.Scene {
   private state!: GameState;
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
-  private player!: Phaser.GameObjects.Rectangle;
+  private player!: Phaser.GameObjects.Image;
   private layer!: Phaser.GameObjects.Container;
-  private toast!: Phaser.GameObjects.Text;
+  private toast!: Phaser.GameObjects.Container;
+  private toastText!: Phaser.GameObjects.Text;
+  private toastTimer?: Phaser.Time.TimerEvent;
+  private facing: Dir = 'down';
   private lastStep = 0;
   private busy = false;
   private queued: Dir | null = null;
+  private stepFrame = false;
 
   constructor() {
     super('overworld');
@@ -33,15 +46,27 @@ export class OverworldScene extends Phaser.Scene {
     this.queued = null;
     this.busy = false;
     this.drawMap();
-    this.toast = this.add
-      .text(4, 4, '', { fontSize: '8px', color: '#ffffff', backgroundColor: '#000000aa' })
-      .setScrollFactor(0)
-      .setDepth(10);
-    this.say(`${this.state.save.position.mapId} — flèches : bouger`);
+    this.buildToast();
+    this.say(PLACE_NAMES[this.state.save.position.mapId] ?? this.state.save.position.mapId);
   }
 
-  private say(text: string): void {
-    this.toast.setText(text);
+  private buildToast(): void {
+    const bg = panel(this, 0, 0, 150, 16);
+    this.toastText = label(this, 8, 4, '', { size: 8, bold: true });
+    this.toast = this.add.container(4, 4, [bg, this.toastText]).setScrollFactor(0).setDepth(100).setAlpha(0);
+  }
+
+  private say(text: string, ms = 2200): void {
+    this.toastText.setText(text);
+    const bg = this.toast.list[0] as Phaser.GameObjects.Graphics;
+    bg.clear();
+    const w = Math.max(60, this.toastText.width * 0.5 + 16);
+    bg.fillStyle(0x34364c, 1).fillRoundedRect(0, 0, w, 16, 4);
+    bg.fillStyle(0xb4b6c8, 1).fillRoundedRect(1, 1, w - 2, 14, 3);
+    bg.fillStyle(0xf8f6ec, 1).fillRoundedRect(2, 2, w - 4, 12, 3);
+    this.toast.setAlpha(1);
+    this.toastTimer?.remove();
+    this.toastTimer = this.time.delayedCall(ms, () => this.tweens.add({ targets: this.toast, alpha: 0, duration: 300 }));
   }
 
   private get here() {
@@ -52,27 +77,24 @@ export class OverworldScene extends Phaser.Scene {
     this.layer?.destroy();
     const { map, trainers } = this.here;
     this.layer = this.add.container(0, 0);
+    const grid = buildTileGrid(map);
     for (let y = 0; y < map.height; y++) {
       for (let x = 0; x < map.width; x++) {
-        const color = map.heal[y][x] ? 0xe86a8a
-          : map.solid[y][x] ? 0x2f4f2f
-          : map.grass[y][x] ? 0x3fa34d : 0xc8d9a0;
-        this.layer.add(this.add.rectangle(x * TILE, y * TILE, TILE, TILE, color).setOrigin(0));
+        this.layer.add(this.add.image(x * TILE, y * TILE, grid[y][x]).setOrigin(0));
       }
-    }
-    for (const w of map.warps) {
-      this.layer.add(this.add.rectangle(w.x * TILE, w.y * TILE, TILE, TILE, 0xe0b040).setOrigin(0));
     }
     for (const t of trainers) {
       const done = hasFlag(this.state.save, `trainer:${t.id}`);
-      const color = t.leader ? 0x7a3fb0 : 0x3060d0;
-      this.layer.add(
-        this.add.rectangle(t.x * TILE + 2, t.y * TILE + 2, TILE - 4, TILE - 4, color, done ? 0.4 : 1).setOrigin(0),
-      );
+      const img = this.add
+        .image(t.x * TILE, t.y * TILE, charKey(styleFor(t.id, t.leader), t.facing))
+        .setOrigin(0)
+        .setDepth(4 + t.y / 100)
+        .setAlpha(done ? 0.75 : 1);
+      this.layer.add(img);
     }
     const p = this.state.save.position;
     this.player = this.add
-      .rectangle(p.x * TILE + 2, p.y * TILE + 2, TILE - 4, TILE - 4, 0xd03030)
+      .image(p.x * TILE, p.y * TILE, charKey('player', this.facing))
       .setOrigin(0)
       .setDepth(5);
     // Une carte plus petite que l'écran (320x240) est centrée ; une grande suit le joueur.
@@ -82,7 +104,9 @@ export class OverworldScene extends Phaser.Scene {
       Math.min(0, (mapW - 320) / 2), Math.min(0, (mapH - 240) / 2),
       Math.max(mapW, 320), Math.max(mapH, 240),
     );
-    this.cameras.main.startFollow(this.player, true);
+    this.cameras.main.setBackgroundColor(map.theme === 'cave' ? '#2a211b' : '#1b1b1b');
+    this.cameras.main.startFollow(this.player, true, 0.25, 0.25);
+    this.cameras.main.roundPixels = true;
   }
 
   update(time: number): void {
@@ -97,19 +121,32 @@ export class OverworldScene extends Phaser.Scene {
     void this.step(dir);
   }
 
+  private face(dir: Dir): void {
+    this.facing = dir;
+    this.stepFrame = !this.stepFrame;
+    this.player.setTexture(`${charKey('player', dir)}${this.stepFrame ? '-step' : ''}`);
+  }
+
   private async step(dir: Dir): Promise<void> {
     const s = this.state.save;
     const { map, encounters, trainers } = this.here;
+    this.face(dir);
     const next = tryMove(map, s.position, dir, trainers);
     if (next.x === s.position.x && next.y === s.position.y) return;
     const gate = findWarp(map, next);
     if (gate && !warpAllowed(s, gate)) {
-      this.say(gate.blockedMessage ?? 'Le passage est bloqué.');
+      this.say(gate.blockedMessage ?? 'Le passage est bloqué.', 3200);
       return;
     }
     s.position = { ...s.position, ...next };
-    this.player.setPosition(next.x * TILE + 2, next.y * TILE + 2);
     this.state.store.save(s);
+    this.busy = true;
+    await new Promise<void>((resolve) =>
+      this.tweens.add({
+        targets: this.player, x: next.x * TILE, y: next.y * TILE, duration: STEP_MS - 20,
+        onComplete: () => resolve(),
+      }));
+    this.busy = false;
 
     const warp = findWarp(map, next);
     if (warp) {
@@ -118,7 +155,7 @@ export class OverworldScene extends Phaser.Scene {
       s.position = { mapId: warp.toMap, x: warp.toX, y: warp.toY };
       this.state.store.save(s);
       this.drawMap();
-      this.say(warp.toMap);
+      this.say(PLACE_NAMES[warp.toMap] ?? warp.toMap);
       this.busy = false;
       return;
     }
@@ -153,6 +190,8 @@ export class OverworldScene extends Phaser.Scene {
     });
     if (foes.length === 0) return;
     this.busy = true;
-    this.scene.start('battle', { foes, trainer: { id: t.id, name: t.name, reward: t.reward } });
+    this.say(`${t.name} vous a repéré !`);
+    this.time.delayedCall(600, () =>
+      this.scene.start('battle', { foes, trainer: { id: t.id, name: t.name, reward: t.reward } }));
   }
 }

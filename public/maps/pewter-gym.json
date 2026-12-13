@@ -1,33 +1,74 @@
 {
-  "id": "pewter-gym",
-  "rows": [
-    "##########",
-    "#........#",
-    "#........#",
-    "#..#..#..#",
-    "#........#",
-    "#........#",
-    "#..#..#..#",
-    "#........#",
-    "#........#",
-    "#........#",
-    "#........#",
-    "####..####"
-  ],
-  "warps": [
-    { "x": 4, "y": 11, "toMap": "pewter", "toX": 12, "toY": 4 },
-    { "x": 5, "y": 11, "toMap": "pewter", "toX": 12, "toY": 4 }
-  ],
-  "trainers": [
+ "id": "pewter-gym",
+ "theme": "indoor",
+ "rows": [
+  "##########",
+  "#........#",
+  "#........#",
+  "#..#..#..#",
+  "#........#",
+  "#........#",
+  "#..#..#..#",
+  "#........#",
+  "#........#",
+  "#........#",
+  "#........#",
+  "####..####"
+ ],
+ "warps": [
+  {
+   "x": 4,
+   "y": 11,
+   "toMap": "pewter",
+   "toX": 12,
+   "toY": 4
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "toMap": "pewter",
+   "toX": 12,
+   "toY": 4
+  }
+ ],
+ "trainers": [
+  {
+   "id": "pewter-gym-jr",
+   "name": "Apprenti de l'arène",
+   "x": 4,
+   "y": 7,
+   "facing": "down",
+   "sight": 3,
+   "team": [
     {
-      "id": "pewter-gym-jr", "name": "Apprenti de l'arène", "x": 4, "y": 7, "facing": "down", "sight": 3,
-      "team": [{ "speciesId": 74, "level": 8 }]
+     "speciesId": 74,
+     "level": 8
+    }
+   ]
+  },
+  {
+   "id": "pewter-gym-brock",
+   "name": "Pierre, chef d'arène",
+   "x": 4,
+   "y": 2,
+   "facing": "down",
+   "sight": 3,
+   "leader": true,
+   "reward": "badge:boulder",
+   "team": [
+    {
+     "speciesId": 74,
+     "level": 10
     },
     {
-      "id": "pewter-gym-brock", "name": "Pierre, chef d'arène", "x": 4, "y": 2, "facing": "down", "sight": 3,
-      "leader": true, "reward": "badge:boulder",
-      "team": [{ "speciesId": 74, "level": 10 }, { "speciesId": 95, "level": 12 }]
+     "speciesId": 95,
+     "level": 12
     }
-  ],
-  "encounters": { "rate": 0, "entries": [] }
+   ]
+  }
+ ],
+ "encounters": {
+  "rate": 0,
+  "entries": []
+ }
 }
