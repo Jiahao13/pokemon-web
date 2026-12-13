@@ -1,10 +1,14 @@
 import Phaser from 'phaser';
+import { BattleScene } from './scenes/BattleScene';
 import { BootScene } from './scenes/BootScene';
+import { OverworldScene } from './scenes/OverworldScene';
 
 new Phaser.Game({
   type: Phaser.AUTO,
-  width: 480,
-  height: 320,
+  width: 320,
+  height: 240,
   pixelArt: true,
-  scene: [BootScene],
+  backgroundColor: '#1b1b1b',
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  scene: [BootScene, OverworldScene, BattleScene],
 });

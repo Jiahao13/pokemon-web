@@ -2,7 +2,7 @@ import { calcDamage } from './damage';
 import type { Mon, Move } from './types';
 
 export type Side = 'player' | 'foe';
-export type BattleAction = { kind: 'move'; index: number } | { kind: 'run' };
+export type BattleAction = { kind: 'move'; index: number } | { kind: 'run' } | { kind: 'item' };
 export type BattleEvent =
   | { kind: 'used'; side: Side; move: string }
   | { kind: 'damage'; side: Side; amount: number }
@@ -40,6 +40,11 @@ export class Battle {
     if (action.kind === 'run') {
       this.over = true;
       return [{ kind: 'ran' }, { kind: 'end', winner: null }];
+    }
+
+    if (action.kind === 'item') {
+      this.useMove('foe', this.pickFoeMove(), events);
+      return events;
     }
 
     const pick: Record<Side, number> = { player: action.index, foe: this.pickFoeMove() };

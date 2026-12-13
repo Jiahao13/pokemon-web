@@ -54,3 +54,11 @@ describe('Battle', () => {
     expect(b.isOver()).toBe(true);
   });
 });
+
+describe('Battle item turn', () => {
+  test('item_turn_only_foe_acts', () => {
+    const b = new Battle(makeMon(), makeMon(), one);
+    const events = b.resolveTurn({ kind: 'item' });
+    expect(events.filter((e) => e.kind === 'used')).toEqual([{ kind: 'used', side: 'foe', move: 'test-move' }]);
+  });
+});
