@@ -36,3 +36,9 @@ export function setFlag(save: SaveData, flag: string): SaveData {
 export function healAtCenter(save: SaveData): SaveData {
   return { ...save, party: save.party.map(heal), lastHeal: { ...save.position } };
 }
+
+import type { Warp } from './grid';
+
+export function warpAllowed(save: SaveData, warp: Warp): boolean {
+  return !warp.requires || hasFlag(save, warp.requires);
+}

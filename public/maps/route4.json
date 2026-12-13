@@ -1,0 +1,92 @@
+{
+"id": "route4",
+"rows": [
+"################",
+"#..............#",
+"#..ggg.........#",
+"...ggg..........",
+"................",
+"#........gggg..#",
+"#........gggg..#",
+"################"
+],
+"warps": [
+{
+"x": 0,
+"y": 3,
+"toMap": "mt-moon",
+"toX": 20,
+"toY": 6
+},
+{
+"x": 0,
+"y": 4,
+"toMap": "mt-moon",
+"toX": 20,
+"toY": 7
+},
+{
+"x": 15,
+"y": 3,
+"toMap": "cerulean",
+"toX": 1,
+"toY": 6
+},
+{
+"x": 15,
+"y": 4,
+"toMap": "cerulean",
+"toX": 1,
+"toY": 7
+}
+],
+"trainers": [
+{
+"id": "route4-lass",
+"name": "Écolière",
+"x": 8,
+"y": 2,
+"facing": "down",
+"sight": 3,
+"team": [
+{
+"speciesId": 43,
+"level": 11
+},
+{
+"speciesId": 69,
+"level": 10
+}
+]
+}
+],
+"encounters": {
+"rate": 0.2,
+"entries": [
+{
+"speciesId": 21,
+"minLevel": 8,
+"maxLevel": 12,
+"weight": 3
+},
+{
+"speciesId": 19,
+"minLevel": 8,
+"maxLevel": 12,
+"weight": 3
+},
+{
+"speciesId": 23,
+"minLevel": 8,
+"maxLevel": 11,
+"weight": 2
+},
+{
+"speciesId": 56,
+"minLevel": 8,
+"maxLevel": 11,
+"weight": 1
+}
+]
+}
+}

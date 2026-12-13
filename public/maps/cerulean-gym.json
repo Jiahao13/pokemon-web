@@ -1,0 +1,77 @@
+{
+"id": "cerulean-gym",
+"rows": [
+"##########",
+"#........#",
+"#........#",
+"#..#..#..#",
+"#........#",
+"#........#",
+"#..#..#..#",
+"#........#",
+"#........#",
+"#........#",
+"#........#",
+"####..####"
+],
+"warps": [
+{
+"x": 4,
+"y": 11,
+"toMap": "cerulean",
+"toX": 12,
+"toY": 4
+},
+{
+"x": 5,
+"y": 11,
+"toMap": "cerulean",
+"toX": 12,
+"toY": 4
+}
+],
+"trainers": [
+{
+"id": "cerulean-gym-jr",
+"name": "Nageuse",
+"x": 4,
+"y": 7,
+"facing": "down",
+"sight": 3,
+"team": [
+{
+"speciesId": 118,
+"level": 14
+},
+{
+"speciesId": 118,
+"level": 14
+}
+]
+},
+{
+"id": "cerulean-gym-misty",
+"name": "Ondine, cheffe d'arène",
+"x": 4,
+"y": 2,
+"facing": "down",
+"sight": 3,
+"team": [
+{
+"speciesId": 120,
+"level": 16
+},
+{
+"speciesId": 121,
+"level": 19
+}
+],
+"leader": true,
+"reward": "badge:cascade"
+}
+],
+"encounters": {
+"rate": 0,
+"entries": []
+}
+}

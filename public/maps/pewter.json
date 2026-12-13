@@ -1,32 +1,83 @@
 {
-  "id": "pewter",
-  "rows": [
-    "################",
-    "#..............#",
-    "#.###......###.#",
-    "#.#H#......#.#.#",
-    "#..............#",
-    "#..............#",
-    "#.ggg..........#",
-    "#.ggg..........#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#..............#",
-    "#######..#######"
-  ],
-  "warps": [
-    { "x": 12, "y": 3, "toMap": "pewter-gym", "toX": 4, "toY": 10 },
-    { "x": 7, "y": 13, "toMap": "route2", "toX": 3, "toY": 1 },
-    { "x": 8, "y": 13, "toMap": "route2", "toX": 4, "toY": 1 }
-  ],
-  "encounters": {
-    "rate": 0.15,
-    "entries": [
-      { "speciesId": 21, "minLevel": 5, "maxLevel": 8, "weight": 3 },
-      { "speciesId": 27, "minLevel": 5, "maxLevel": 8, "weight": 2 },
-      { "speciesId": 74, "minLevel": 5, "maxLevel": 7, "weight": 1 }
-    ]
+ "id": "pewter",
+ "rows": [
+  "################",
+  "#..............#",
+  "#.###......###.#",
+  "#.#H#......#.#.#",
+  "#..............#",
+  "#..............#",
+  "#.ggg..........#",
+  "#.ggg..........#",
+  "#...............",
+  "#...............",
+  "#..............#",
+  "#..............#",
+  "#..............#",
+  "#######..#######"
+ ],
+ "warps": [
+  {
+   "x": 12,
+   "y": 3,
+   "toMap": "pewter-gym",
+   "toX": 4,
+   "toY": 10
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "toMap": "route2",
+   "toX": 3,
+   "toY": 1
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "toMap": "route2",
+   "toX": 4,
+   "toY": 1
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "toMap": "route3",
+   "toX": 1,
+   "toY": 3,
+   "requires": "badge:boulder",
+   "blockedMessage": "Un garde bloque la route : bats d'abord le chef d'arène."
+  },
+  {
+   "x": 15,
+   "y": 9,
+   "toMap": "route3",
+   "toX": 1,
+   "toY": 4,
+   "requires": "badge:boulder",
+   "blockedMessage": "Un garde bloque la route : bats d'abord le chef d'arène."
   }
+ ],
+ "encounters": {
+  "rate": 0.15,
+  "entries": [
+   {
+    "speciesId": 21,
+    "minLevel": 5,
+    "maxLevel": 8,
+    "weight": 3
+   },
+   {
+    "speciesId": 27,
+    "minLevel": 5,
+    "maxLevel": 8,
+    "weight": 2
+   },
+   {
+    "speciesId": 74,
+    "minLevel": 5,
+    "maxLevel": 7,
+    "weight": 1
+   }
+  ]
+ }
 }
