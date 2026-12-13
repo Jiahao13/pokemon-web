@@ -32,6 +32,15 @@ const STAT: Record<string, string> = {
   'special-attack': 'spa', 'special-defense': 'spd', speed: 'spe',
 };
 
+const GEN_ORDER = ['generation-i','generation-ii','generation-iii','generation-iv','generation-v','generation-vi'];
+function gen4Types(p: any): string[] {
+  const past = (p.past_types ?? [])
+    .filter((x: any) => GEN_ORDER.indexOf(x.generation.name) >= 3)
+    .sort((a: any, b: any) => GEN_ORDER.indexOf(a.generation.name) - GEN_ORDER.indexOf(b.generation.name))[0];
+  const list = past ? past.types : p.types;
+  return list.sort((a: any, b: any) => a.slot - b.slot).map((t: any) => t.type.name);
+}
+
 const ids = Array.from({ length: 493 }, (_, k) => k + 1);
 const moveUrls = new Map<number, string>();
 
@@ -52,7 +61,7 @@ const species = await pool(ids, 8, async (id) => {
   learnset.sort((a, b) => a.level - b.level);
   return {
     id, name: p.name,
-    types: p.types.sort((a: any, b: any) => a.slot - b.slot).map((t: any) => t.type.name),
+    types: gen4Types(p),
     baseStats, captureRate: sp.capture_rate, learnset,
   };
 });
@@ -60,7 +69,7 @@ const species = await pool(ids, 8, async (id) => {
 const moves = await pool([...moveUrls.entries()], 8, async ([id, url]) => {
   const m = await get(url);
   return {
-    id, name: m.name, type: m.type.name,
+    id, name: m.name, type: m.type.name === 'fairy' ? 'normal' : m.type.name,
     category: m.damage_class.name, power: m.power, accuracy: m.accuracy, pp: m.pp,
   };
 });
