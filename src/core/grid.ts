@@ -19,12 +19,13 @@ export interface GameMap {
   solid: boolean[][];
   grass: boolean[][];
   heal: boolean[][];
+  shop: boolean[][];
   warps: Warp[];
 }
 
 /**
  * rows : '.' sol, '#' arbre/mur, 'B' bâtiment, 'R' rocher, 'W' eau (tous solides),
- * 'g' hautes herbes, 'H' Centre Pokémon (soin).
+ * 'g' hautes herbes, 'H' Centre Pokémon (soin), 'S' comptoir de la boutique.
  */
 export function parseMap(json: { id: string; rows: string[]; warps?: Warp[]; theme?: Theme }): GameMap {
   const height = json.rows.length;
@@ -38,6 +39,7 @@ export function parseMap(json: { id: string; rows: string[]; warps?: Warp[]; the
     solid: cell((c) => '#BRW'.includes(c)),
     grass: cell((c) => c === 'g'),
     heal: cell((c) => c === 'H'),
+    shop: cell((c) => c === 'S'),
     warps: json.warps ?? [],
   };
 }

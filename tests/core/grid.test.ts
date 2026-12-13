@@ -48,3 +48,12 @@ describe('terrain characters', () => {
   test('theme_is_read_from_json', () => expect(parseMap({ id: 't', rows: ['.'], theme: 'cave' }).theme).toBe('cave'));
   test('rows_are_kept_for_rendering', () => expect(m.rows).toEqual(['.BRW#']));
 });
+
+describe('shop tile', () => {
+  test('S_is_a_walkable_shop_tile', () => {
+    const m = parseMap({ id: 's', rows: ['.S'] });
+    expect(m.shop[0][1]).toBe(true);
+    expect(m.solid[0][1]).toBe(false);
+    expect(m.shop[0][0]).toBe(false);
+  });
+});

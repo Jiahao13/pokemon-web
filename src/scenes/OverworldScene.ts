@@ -43,11 +43,19 @@ export class OverworldScene extends Phaser.Scene {
     kb.on('keydown-RIGHT', () => (this.queued = 'right'));
     kb.on('keydown-UP', () => (this.queued = 'up'));
     kb.on('keydown-DOWN', () => (this.queued = 'down'));
+    for (const k of ['ENTER', 'M', 'ESC']) kb.on(`keydown-${k}`, () => this.openMenu());
     this.queued = null;
     this.busy = false;
     this.drawMap();
     this.buildToast();
     this.say(PLACE_NAMES[this.state.save.position.mapId] ?? this.state.save.position.mapId);
+  }
+
+  private openMenu(): void {
+    if (this.busy) return;
+    this.busy = true;
+    this.registry.set(STATE_KEY, this.state);
+    this.scene.start('menu');
   }
 
   private buildToast(): void {
@@ -164,6 +172,12 @@ export class OverworldScene extends Phaser.Scene {
       this.state.save = healAtCenter(s);
       this.state.store.save(this.state.save);
       this.say('Votre équipe est soignée !');
+      return;
+    }
+
+    if (map.shop[next.y][next.x]) {
+      this.busy = true;
+      this.scene.start('shop');
       return;
     }
 

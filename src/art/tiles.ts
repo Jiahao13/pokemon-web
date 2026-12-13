@@ -137,6 +137,15 @@ function heal(c: Ctx): void {
   rect(c, 0, 0, 16, 1, '#ff9bba'); rect(c, 0, 15, 16, 1, '#ff9bba');
 }
 
+function shopPad(c: Ctx): void {
+  rect(c, 0, 0, 16, 16, '#d8ecff');
+  rect(c, 1, 1, 14, 14, '#9fcdf5');
+  disc(c, 8, 8, 5, '#4a90e2');
+  rect(c, 6, 5, 4, 6, '#ffffff');
+  rect(c, 7, 4, 2, 1, '#ffffff'); rect(c, 7, 11, 2, 1, '#ffffff');
+  rect(c, 0, 0, 16, 1, '#6aaaf0'); rect(c, 0, 15, 16, 1, '#6aaaf0');
+}
+
 function wall(c: Ctx, windowed: boolean): void {
   rect(c, 0, 0, 16, 16, WALL);
   rect(c, 0, 15, 16, 1, '#c9b88f');
@@ -162,11 +171,12 @@ export function generateTiles(scene: Phaser.Scene): void {
   for (let v = 0; v < 4; v++) makeTexture(scene, `grass${v}`, 16, 16, (c) => grass(c, v));
   const table: Record<string, (c: Ctx) => void> = {
     tall: tallGrass, path: pathTile, tree, rock, water, cave, cavewall: caveWall, cavepatch: cavePatch,
-    floor, pillar, mat, door, heal,
+    floor, pillar, mat, door, heal, shop: shopPad,
     wall: (c) => wall(c, false), 'wall-win': (c) => wall(c, true),
     'roof-red': (c) => roof(c, '#d9523f'),
     'roof-pink': (c) => roof(c, '#ee7aa6'),
     'roof-blue': (c) => roof(c, '#4a73c9'),
+    'roof-green': (c) => roof(c, '#3fa86a'),
   };
   for (const [key, draw] of Object.entries(table)) makeTexture(scene, key, 16, 16, draw);
 }

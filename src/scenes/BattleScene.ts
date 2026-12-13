@@ -5,6 +5,7 @@ import { HpBar, battleBackground, label, panel } from '../art/ui';
 import { Battle, type BattleEvent } from '../core/battle';
 import { attemptCapture } from '../core/capture';
 import { addCaught, applyWhiteout, setFlag } from '../core/game';
+import { bagCount, healMon, ITEMS, prizeMoney, removeItem, type ItemId } from '../core/items';
 import { expYield, gainExp } from '../core/progress';
 import type { Mon } from '../core/types';
 import { STATE_KEY, type GameState } from './state';
@@ -58,6 +59,8 @@ export class BattleScene extends Phaser.Scene {
     for (let i = 0; i < 4; i++) kb.on(`keydown-${KEY_NAMES[i]}`, () => this.act(() => this.battle.resolveTurn({ kind: 'move', index: i })));
     kb.on('keydown-C', () => this.capture());
     kb.on('keydown-R', () => this.run());
+    kb.on('keydown-P', () => this.usePotion());
+    kb.on('keydown-S', () => this.switchMon());
   }
 
   /** (Re)construit tout l'écran de combat pour les deux Pokémon en présence. */
@@ -115,7 +118,11 @@ export class BattleScene extends Phaser.Scene {
       label(this, x + 11, y + 3, `${i + 1} ${s.move.name}`, { size: 7, bold: true, width: 58 });
       label(this, x + 11, y + 11, `PP ${s.pp}/${s.move.pp}`, { size: 6, color: '#6a6c80' });
     }
-    label(this, 170, 224, this.trainer ? '1-4 : attaquer' : '1-4 attaquer · C Poké Ball · R fuite', { size: 6, color: '#6a6c80' });
+    const bag = this.state.save.bag;
+    const potions = (bag.potion ?? 0) + (bag.superpotion ?? 0);
+    const balls = (bag.pokeball ?? 0) + (bag.greatball ?? 0) + (bag.ultraball ?? 0);
+    const hint = this.trainer ? `1-4 attaquer · P Potion (${potions}) · S changer` : `1-4 · C Ball (${balls}) · P Potion (${potions}) · S changer · R fuite`;
+    label(this, 168, 224, hint, { size: 6, color: '#6a6c80', width: 150 });
   }
 
   private refresh(message: string): void {
@@ -143,14 +150,52 @@ export class BattleScene extends Phaser.Scene {
       this.logText.setText("Impossible de capturer le Pokémon d'un dresseur !");
       return;
     }
-    const result = attemptCapture(this.foe, 'pokeball', Math.random);
+    const ballId = (['pokeball', 'greatball', 'ultraball'] as ItemId[]).find((id) => bagCount(this.state.save, id) > 0);
+    if (!ballId) {
+      this.logText.setText("Vous n'avez plus de Poké Balls !");
+      return;
+    }
+    this.state.save = removeItem(this.state.save, ballId)!;
+    const result = attemptCapture(this.foe, ITEMS[ballId].ball!, Math.random);
     if (result.caught) {
       this.state.save = addCaught(this.state.save, this.foe);
       this.finish(`${this.foe.species.name} capturé !`);
       return;
     }
     const events = this.battle.resolveTurn({ kind: 'item' });
-    this.report(events, `La Poké Ball a tremblé ${result.shakes} fois… il s'est échappé !`);
+    this.report(events, `${ITEMS[ballId].name} : le Pokémon s'est échappé après ${result.shakes} secousse(s) !`);
+  }
+
+  /** Soigne le Pokémon au combat avec la meilleure potion du sac ; l'adversaire joue ensuite. */
+  private usePotion(): void {
+    if (this.locked || this.battle.isOver()) return;
+    const id = (['potion', 'superpotion'] as ItemId[]).find((i) => bagCount(this.state.save, i) > 0);
+    if (!id) {
+      this.logText.setText('Vous n\'avez plus de potions !');
+      return;
+    }
+    const healed = healMon(this.mine, ITEMS[id].amount ?? 0);
+    if (healed === 0) {
+      this.logText.setText(`${this.mine.species.name} est déjà en pleine forme.`);
+      return;
+    }
+    this.state.save = removeItem(this.state.save, id)!;
+    this.report(this.battle.resolveTurn({ kind: 'item' }), `${ITEMS[id].name} : ${this.mine.species.name} récupère ${healed} PV.`);
+  }
+
+  /** Envoie le Pokémon valide suivant de l'équipe ; l'adversaire attaque pendant le changement. */
+  private switchMon(): void {
+    if (this.locked || this.battle.isOver()) return;
+    const party = this.state.save.party;
+    const from = party.indexOf(this.mine);
+    const order = party.map((_, i) => (from + 1 + i) % party.length);
+    const next = order.find((i) => party[i] !== this.mine && party[i].hp > 0);
+    if (next === undefined) {
+      this.logText.setText("Vous n'avez aucun autre Pokémon en état de se battre.");
+      return;
+    }
+    this.battle = new Battle(party[next], this.foe, Math.random);
+    this.report(this.battle.resolveTurn({ kind: 'item' }), `Go ! ${party[next].species.name} !`);
   }
 
   private report(events: BattleEvent[], prefix = ''): void {
@@ -180,7 +225,9 @@ export class BattleScene extends Phaser.Scene {
         return;
       }
       if (this.trainer) {
-        this.state.save = setFlag(this.state.save, `trainer:${this.trainer.id}`);
+        const prize = prizeMoney(this.foes[this.foes.length - 1].level, !!this.trainer.reward);
+        this.state.save = { ...setFlag(this.state.save, `trainer:${this.trainer.id}`), money: this.state.save.money + prize };
+        lines.push(`Vous gagnez ${prize} P.`);
         if (this.trainer.reward) {
           this.state.save = setFlag(this.state.save, this.trainer.reward);
           lines.push(`Vous obtenez le badge ${this.trainer.reward.replace('badge:', '')} !`);

@@ -9,7 +9,8 @@ const heal = (m: Mon): Mon => ({
 });
 
 export function applyWhiteout(save: SaveData): SaveData {
-  return { ...save, party: save.party.map(heal), position: { ...save.lastHeal } };
+  // Comme dans les jeux : on perd la moitié de son argent.
+  return { ...save, party: save.party.map(heal), position: { ...save.lastHeal }, money: Math.floor(save.money / 2) };
 }
 
 export function addCaught(save: SaveData, mon: Mon): SaveData {

@@ -11,6 +11,9 @@ export interface SaveData {
   party: Mon[];
   box: Mon[];
   flags: string[];
+  money: number;
+  /** Objets du sac : identifiant -> quantité. */
+  bag: Record<string, number>;
   position: Location;
   lastHeal: Location;
 }
@@ -32,6 +35,8 @@ export function deserialize(raw: string | null): SaveData | null {
     if (!Array.isArray(d.party) || !Array.isArray(d.box)) return null;
     if (!isLocation(d.position) || !isLocation(d.lastHeal)) return null;
     if (!Array.isArray(d.flags)) d.flags = [];
+    if (typeof d.money !== 'number' || d.money < 0) d.money = 1000;
+    if (!d.bag || typeof d.bag !== 'object' || Array.isArray(d.bag)) d.bag = { potion: 2, pokeball: 5 };
     if (!Array.isArray(d.flags)) d.flags = [];
     return d as SaveData;
   } catch {
