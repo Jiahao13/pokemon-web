@@ -26,6 +26,8 @@ export interface Move {
   power: number | null;
   accuracy: number | null;
   pp: number;
+  /** Statut que la capacité peut infliger (chance en %). */
+  ailment?: { status: StatusCondition; chance: number };
 }
 
 export interface Species {
@@ -35,6 +37,8 @@ export interface Species {
   baseStats: Stats;
   captureRate: number;
   learnset: { level: number; moveId: number }[];
+  /** Évolutions par niveau : espèce obtenue et niveau requis. */
+  evolutions?: { to: number; level: number }[];
 }
 
 export type StatusCondition = 'sleep' | 'paralysis' | 'poison' | 'burn' | 'freeze';
@@ -47,5 +51,7 @@ export interface Mon {
   stats: Stats;
   moves: { move: Move; pp: number }[];
   status: StatusCondition | null;
+  /** Tours de sommeil restants. */
+  sleep?: number;
   exp?: number;
 }

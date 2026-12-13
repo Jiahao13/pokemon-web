@@ -6,11 +6,22 @@ import { Battle, type BattleEvent } from '../core/battle';
 import { attemptCapture } from '../core/capture';
 import { addCaught, applyWhiteout, setFlag } from '../core/game';
 import { bagCount, healMon, ITEMS, prizeMoney, removeItem, type ItemId } from '../core/items';
+import { evolutionFor, evolveMon } from '../core/evolution';
 import { expYield, gainExp } from '../core/progress';
+import { STATUS_LABEL } from '../core/status';
 import type { Mon } from '../core/types';
 import { STATE_KEY, type GameState } from './state';
 
 const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR'];
+
+const STATUS_COLORS = { sleep: 0x8a8aa0, paralysis: 0xd6a800, poison: 0x9a52c2, burn: 0xe0602a, freeze: 0x4aa8e0 } as const;
+const STATUS_TEXT = {
+  sleep: 's\'endort', paralysis: 'est paralysé', poison: 'est empoisonné', burn: 'est brûlé', freeze: 'est gelé',
+} as const;
+const CANT_TEXT = {
+  sleep: 'dort profondément.', paralysis: 'est paralysé ! Il ne peut pas attaquer.', poison: '', burn: '', freeze: 'est gelé !',
+} as const;
+const CURED_TEXT = { sleep: 'se réveille !', freeze: 'dégèle !', paralysis: 'est guéri.', poison: 'est guéri.', burn: 'est guéri.' } as const;
 
 interface TrainerInfo { id: string; name: string; reward?: string }
 
@@ -90,6 +101,10 @@ export class BattleScene extends Phaser.Scene {
     panel(this, x, y, 142, h);
     label(this, x + 8, y + 5, mon.species.name, { size: 9, bold: true });
     label(this, x + 100, y + 6, `Niv.${mon.level}`, { size: 8, bold: true });
+    if (mon.status) {
+      this.add.rectangle(x + 100, y + 18, 26, 9, STATUS_COLORS[mon.status]).setOrigin(0);
+      label(this, x + 103, y + 18, STATUS_LABEL[mon.status], { size: 6, bold: true, color: '#ffffff' });
+    }
     const colors = mon.species.types.map((t) => TYPE_COLORS[t]);
     colors.forEach((c, i) => this.add.rectangle(x + 8 + i * 12, y + 21, 10, 4, Phaser.Display.Color.HexStringToColor(c).color).setOrigin(0));
     label(this, x + 8, y + 27, 'PV', { size: 7, bold: true, color: '#c8473f' });
@@ -207,6 +222,10 @@ export class BattleScene extends Phaser.Scene {
       else if (e.kind === 'damage') lines.push(`${who(e.side)} perd ${e.amount} PV.`);
       else if (e.kind === 'faint') lines.push(`${who(e.side)} est K.O. !`);
       else if (e.kind === 'ran') lines.push('Vous prenez la fuite.');
+      else if (e.kind === 'status') lines.push(`${who(e.side)} ${STATUS_TEXT[e.status]} !`);
+      else if (e.kind === 'cant') lines.push(`${who(e.side)} ${CANT_TEXT[e.reason]}`);
+      else if (e.kind === 'cured') lines.push(`${who(e.side)} ${CURED_TEXT[e.status]}`);
+      else if (e.kind === 'residual') lines.push(`${who(e.side)} souffre ${e.status === 'burn' ? 'de sa brûlure' : 'du poison'} (-${e.amount} PV).`);
     }
     const end = events.find((e) => e.kind === 'end');
     if (!end || end.kind !== 'end') {
@@ -217,6 +236,13 @@ export class BattleScene extends Phaser.Scene {
     if (end.winner === 'player') {
       const gained = gainExp(this.mine, expYield(this.foe, !!this.trainer), this.state.dex.moves);
       if (gained > 0) lines.push(`${this.mine.species.name} passe au niveau ${this.mine.level} !`);
+      const evoId = gained > 0 ? evolutionFor(this.mine) : null;
+      const evoSpecies = evoId ? this.state.dex.species.get(evoId) : undefined;
+      if (evoSpecies) {
+        const old = this.mine.species.name;
+        evolveMon(this.mine, evoSpecies);
+        lines.push(`Quoi ? ${old} évolue en ${evoSpecies.name} !`);
+      }
       if (this.foeIndex + 1 < this.foes.length) {
         this.foeIndex += 1;
         this.battle = new Battle(this.mine, this.foe, Math.random);

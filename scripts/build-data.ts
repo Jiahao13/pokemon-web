@@ -41,6 +41,26 @@ function gen4Types(p: any): string[] {
   return list.sort((a: any, b: any) => a.slot - b.slot).map((t: any) => t.type.name);
 }
 
+// Évolutions par niveau (génération 1 à 4) : espèce de départ -> [{ to, level }]
+const evoMap = new Map<number, { to: number; level: number }[]>();
+{
+  const chainUrls = new Set<string>();
+  await pool(Array.from({ length: 493 }, (_, k) => k + 1), 8, async (id) => {
+    chainUrls.add((await get(`${API}/pokemon-species/${id}`)).evolution_chain.url);
+  });
+  await pool([...chainUrls], 8, async (url) => {
+    const walk = (node: any): void => {
+      for (const next of node.evolves_to) {
+        const d = next.evolution_details.find((x: any) => x.trigger.name === 'level-up' && x.min_level && !x.item && !x.held_item && !x.known_move && !x.location && !x.min_happiness && !x.time_of_day);
+        const from = idOf(node.species.url), to = idOf(next.species.url);
+        if (d && from <= 493 && to <= 493) evoMap.set(from, [...(evoMap.get(from) ?? []), { to, level: d.min_level }]);
+        walk(next);
+      }
+    };
+    walk((await get(url)).chain);
+  });
+}
+
 const ids = Array.from({ length: 493 }, (_, k) => k + 1);
 const moveUrls = new Map<number, string>();
 
@@ -63,14 +83,25 @@ const species = await pool(ids, 8, async (id) => {
     id, name: p.name,
     types: gen4Types(p),
     baseStats, captureRate: sp.capture_rate, learnset,
+    ...(evoMap.has(id) ? { evolutions: evoMap.get(id) } : {}),
   };
 });
+
+const AILMENTS = ['sleep', 'paralysis', 'poison', 'burn', 'freeze'];
+// Statut infligé par une capacité ; 0 % côté PokeAPI veut dire « toujours » pour une capacité de statut.
+function ailmentOf(m: any): { ailment?: { status: string; chance: number } } {
+  const name = m.meta?.ailment?.name;
+  if (!AILMENTS.includes(name)) return {};
+  const chance = m.meta.ailment_chance || (m.damage_class.name === 'status' ? 100 : 0);
+  return chance > 0 ? { ailment: { status: name, chance } } : {};
+}
 
 const moves = await pool([...moveUrls.entries()], 8, async ([id, url]) => {
   const m = await get(url);
   return {
     id, name: m.name, type: m.type.name === 'fairy' ? 'normal' : m.type.name,
     category: m.damage_class.name, power: m.power, accuracy: m.accuracy, pp: m.pp,
+    ...ailmentOf(m),
   };
 });
 moves.sort((a, b) => a.id - b.id);

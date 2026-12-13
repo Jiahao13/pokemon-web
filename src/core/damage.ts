@@ -7,7 +7,8 @@ export function calcDamage(attacker: Mon, defender: Mon, move: Move, rng: () => 
   if (effect === 0) return 0;
 
   const physical = move.category === 'physical';
-  const a = physical ? attacker.stats.atk : attacker.stats.spa;
+  let a = physical ? attacker.stats.atk : attacker.stats.spa;
+  if (physical && attacker.status === 'burn') a = Math.floor(a / 2);
   const d = physical ? defender.stats.def : defender.stats.spd;
 
   let dmg = Math.floor(Math.floor((Math.floor((2 * attacker.level) / 5) + 2) * move.power * a / d) / 50) + 2;
