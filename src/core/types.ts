@@ -36,3 +36,15 @@ export interface Species {
   captureRate: number;
   learnset: { level: number; moveId: number }[];
 }
+
+export type StatusCondition = 'sleep' | 'paralysis' | 'poison' | 'burn' | 'freeze';
+
+export interface Mon {
+  species: Species;
+  level: number;
+  hp: number;
+  maxHp: number;
+  stats: Stats;
+  moves: { move: Move; pp: number }[];
+  status: StatusCondition | null;
+}
