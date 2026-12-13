@@ -26,3 +26,13 @@ export function movesAtLevel(species: Species, level: number, moves: Map<number,
   const unique = [...new Map(known.map((l) => [l.moveId, moves.get(l.moveId)!])).values()];
   return unique.slice(-4);
 }
+
+export const hasFlag = (save: SaveData, flag: string): boolean => save.flags.includes(flag);
+
+export function setFlag(save: SaveData, flag: string): SaveData {
+  return hasFlag(save, flag) ? save : { ...save, flags: [...save.flags, flag] };
+}
+
+export function healAtCenter(save: SaveData): SaveData {
+  return { ...save, party: save.party.map(heal), lastHeal: { ...save.position } };
+}

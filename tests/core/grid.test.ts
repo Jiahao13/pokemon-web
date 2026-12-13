@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
-import { findWarp, parseMap, tryMove } from '../../src/core/grid';
+import { findWarp, parseMap, trainerSees, tryMove } from '../../src/core/grid';
 
 const map = parseMap({
   id: 'm',
-  rows: ['....', '.#g.', '....'],
+  rows: ['....', '.#gH', '....'],
   warps: [{ x: 3, y: 2, toMap: 'n', toX: 0, toY: 0 }],
 });
 
@@ -23,4 +23,18 @@ describe('grid', () => {
   });
   test('findWarp_returns_warp_on_tile', () => expect(findWarp(map, { x: 3, y: 2 })?.toMap).toBe('n'));
   test('findWarp_null_elsewhere', () => expect(findWarp(map, { x: 0, y: 0 })).toBeNull());
+});
+
+describe('trainers and blocking', () => {
+  test('parses_heal_tile', () => expect(map.heal[1][3]).toBe(true));
+  test('npc_blocks_movement', () =>
+    expect(tryMove(map, { x: 0, y: 0 }, 'right', [{ x: 1, y: 0 }])).toEqual({ x: 0, y: 0 }));
+  const t = { x: 0, y: 0, facing: 'right' as const, sight: 3 };
+  test('trainer_sees_player_in_line', () => expect(trainerSees(map, t, { x: 3, y: 0 })).toBe(true));
+  test('trainer_does_not_see_beyond_range', () => expect(trainerSees(map, t, { x: 4, y: 0 })).toBe(false));
+  test('trainer_does_not_see_behind_wall', () => {
+    const wall = { x: 0, y: 1, facing: 'right' as const, sight: 3 };
+    expect(trainerSees(map, wall, { x: 3, y: 1 })).toBe(false);
+  });
+  test('trainer_does_not_see_sideways', () => expect(trainerSees(map, t, { x: 0, y: 2 })).toBe(false));
 });

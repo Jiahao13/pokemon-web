@@ -21,5 +21,6 @@ export function createMon(species: Species, level: number, moves: Move[]): Mon {
     species, level, hp: stats.hp, maxHp: stats.hp, stats,
     moves: moves.slice(0, 4).map((move) => ({ move, pp: move.pp })),
     status: null,
+    exp: level ** 3,
   };
 }

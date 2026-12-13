@@ -47,4 +47,5 @@ export interface Mon {
   stats: Stats;
   moves: { move: Move; pp: number }[];
   status: StatusCondition | null;
+  exp?: number;
 }
